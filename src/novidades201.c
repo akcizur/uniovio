@@ -10,9 +10,8 @@
 //    formato do player (vel_rotulo, plrui_decimal);
 //  - a lista e agrupada por assunto (kicker com fio), um icone por item e UMA
 //    linha apagada dizendo o que mudou e onde fica;
-//  - a ultima pagina e "Apoie o projeto": os dois QRs (apoio.h). "Agora nao"
-//    na primeira pagina fecha direto: a pagina de apoio so aparece para quem
-//    escolhe Continuar.
+//  - a pagina de apoio so aparece quando ha ao menos um canal oficial do ONIO
+//    configurado; sem destino proprio, Continuar fecha o cartao diretamente.
 //
 // CUSTO DE GPU: nenhuma passada de desfoque. A previa e uma arte do pacote
 // (uma passada do tamanho da previa), veus de cor e retangulos pequenos; na
@@ -166,7 +165,7 @@ static void ok(void) {
   if (!pagina) {
     if (foco == P0_DEPOIS) fechar(N201_PEDIU_NADA);
     else if (foco == P0_CENTRAL) fechar(N201_PEDIU_CENTRAL);
-    else irPagina(1);
+    else if (apoio_n() > 0) irPagina(1); else fechar(N201_PEDIU_NADA);
   } else {
     if (foco == P1_VOLTAR) irPagina(0);
     else fechar(N201_PEDIU_NADA);
@@ -620,10 +619,10 @@ static void paginaApoio(float y0, float a, float dx) {
   float y = y0 + N_PAD - 6.0f, x = TX + dx;
   int n = apoio_n(), i;
   if (a <= 0.004f) return;
-  { TxtLinha l = txt_linha_corta(TXT_NOV_TITULO, i18n("Apoie o projeto"), 248, 249, 252, 255, TW);
+  { TxtLinha l = txt_linha_corta(TXT_NOV_TITULO, i18n("Apoie o ONIO"), 248, 249, 252, 255, TW);
     txt_desenhar_alpha(l, x, y, a);
     y += (float)l.h + 22.0f; }
-  y += txt_bloco(TXT_V2_26, i18n("O Nuvio Legacy é gratuito. Se ele te ajuda e você quiser apoiar quem faz o app, aponte a câmera do celular para um dos códigos."),
+  y += txt_bloco(TXT_V2_26, i18n("O ONIO é gratuito. Se quiser apoiar o projeto, aponte a câmera do celular para um dos canais oficiais abaixo."),
                  200, 205, 215, x, y, TW, 36.0f, 0.9f * a, 4);
   y += 44.0f;
   { float lado = 300.0f, gap = 44.0f;
