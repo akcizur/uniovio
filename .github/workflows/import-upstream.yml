@@ -21,14 +21,14 @@ jobs:
     env:
       TARGET_INITIAL_COMMIT: "99a8e30237bec7217cf50c3aacd217dea3dc9c04"
       EXPECTED_UPSTREAM_COMMIT: "cfff24c5f7a6eab4e437e783c0547eec0dd99eef"
-      BACKUP_BRANCH: "onio/pre-import-main-20261213"
+      BACKUP_BRANCH: "onio/pre-import-main-20261213-v2"
     steps:
       - name: Checkout ONIO initialization
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Validate target and preserve its current state
+      - name: Validate target and preserve latest main
         shell: bash
         run: |
           set -euo pipefail
@@ -41,10 +41,8 @@ jobs:
             echo "::error::main moved after this workflow was created; refusing to replace it."
             exit 1
           fi
-
-          PARENT_SHA="$(git rev-parse HEAD^)"
-          if [ "$PARENT_SHA" != "$TARGET_INITIAL_COMMIT" ]; then
-            echo "::error::Unexpected parent commit. Target main has changed; refusing to replace it."
+          if ! git merge-base --is-ancestor "$TARGET_INITIAL_COMMIT" "$TARGET_SHA"; then
+            echo "::error::The original initialization commit is not an ancestor of main."
             exit 1
           fi
 
@@ -61,12 +59,10 @@ jobs:
             echo "::error::Backup branch already exists; refusing to overwrite it."
             exit 1
           fi
-
           git push origin "$TARGET_SHA:refs/heads/$BACKUP_BRANCH"
           echo "TARGET_SHA=$TARGET_SHA" >> "$GITHUB_ENV"
-          echo "Backed up current main to $BACKUP_BRANCH at $TARGET_SHA"
 
-      - name: Fetch and verify upstream history
+      - name: Fetch and verify upstream master
         shell: bash
         run: |
           set -euo pipefail
@@ -78,25 +74,74 @@ jobs:
             exit 1
           fi
           echo "UPSTREAM_SHA=$UPSTREAM_SHA" >> "$GITHUB_ENV"
-          echo "Verified upstream master at $UPSTREAM_SHA"
 
-      - name: Import upstream master into ONIO main
+      - name: Filter only upstream GitHub Actions workflow files
         shell: bash
         run: |
           set -euo pipefail
-          git push "--force-with-lease=refs/heads/main:$TARGET_SHA" origin "$UPSTREAM_SHA:refs/heads/main"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq git-filter-repo
+
+          UPSTREAM_DIR="$RUNNER_TEMP/nuvio-native-legacy.git"
+          git clone --bare --single-branch --branch master --no-tags \
+            https://github.com/iqui27/nuvio-native-legacy.git "$UPSTREAM_DIR"
+
+          git --git-dir="$UPSTREAM_DIR" filter-repo \
+            --path .github/workflows/ --invert-paths --force
+
+          FILTERED_SHA="$(git --git-dir="$UPSTREAM_DIR" rev-parse refs/heads/master)"
+          if git --git-dir="$UPSTREAM_DIR" ls-tree -r --name-only "$FILTERED_SHA" | grep -q '^.github/workflows/'; then
+            echo "::error::Workflow paths remain after filtering."
+            exit 1
+          fi
+
+          git remote add upstream-filtered "$UPSTREAM_DIR"
+          git fetch upstream-filtered master
+          FETCHED_FILTERED_SHA="$(git rev-parse refs/remotes/upstream-filtered/master)"
+          if [ "$FETCHED_FILTERED_SHA" != "$FILTERED_SHA" ]; then
+            echo "::error::Filtered history SHA mismatch."
+            exit 1
+          fi
+
+          echo "FILTERED_SHA=$FILTERED_SHA" >> "$GITHUB_ENV"
+          echo "Filtered upstream-only CI definitions; application source and remaining history retained."
+
+      - name: Import filtered source history into ONIO main
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          # Use the upstream tree, then retain this exact bootstrap workflow unchanged.
+          git read-tree "$FILTERED_SHA"
+          mkdir -p .github/workflows
+          git show "$TARGET_SHA:.github/workflows/import-upstream.yml" > .github/workflows/import-upstream.yml
+          git add -f .github/workflows/import-upstream.yml
+
+          TREE_SHA="$(git write-tree)"
+          MERGE_SHA="$(printf '%s\n' \
+            'Import Nuvio Native Legacy source for ONIO (upstream Actions workflows excluded)' \
+            '' \
+            'Original upstream master: cfff24c5f7a6eab4e437e783c0547eec0dd99eef' \
+            'Only .github/workflows/** was filtered from upstream history.' \
+            | git commit-tree "$TREE_SHA" -p "$TARGET_SHA" -p "$FILTERED_SHA")"
+
+          git push "--force-with-lease=refs/heads/main:$TARGET_SHA" origin "$MERGE_SHA:refs/heads/main"
+
           ACTUAL="$(git ls-remote origin refs/heads/main | cut -f1)"
-          if [ "$ACTUAL" != "$UPSTREAM_SHA" ]; then
-            echo "::error::Post-push verification failed. Expected $UPSTREAM_SHA, found $ACTUAL"
+          if [ "$ACTUAL" != "$MERGE_SHA" ]; then
+            echo "::error::Post-push verification failed. Expected $MERGE_SHA, found $ACTUAL"
             exit 1
           fi
 
           {
             echo "## ONIO upstream import completed"
             echo ""
-            echo "- Imported: `iqui27/nuvio-native-legacy` / `master`"
-            echo "- Commit: `$UPSTREAM_SHA`"
-            echo "- Backup: `$BACKUP_BRANCH`"
+            echo "- Original upstream: `iqui27/nuvio-native-legacy` / `master`"
+            echo "- Original upstream commit: `$UPSTREAM_SHA`"
+            echo "- Filtered history head: `$FILTERED_SHA`"
+            echo "- ONIO merge commit: `$MERGE_SHA`"
+            echo "- Backup branch: `$BACKUP_BRANCH`"
             echo "- Previous main: `$TARGET_SHA`"
-            echo "- Source history: preserved"
+            echo "- Preserved: application source and history"
+            echo "- Excluded: upstream `.github/workflows/**` only"
           } >> "$GITHUB_STEP_SUMMARY"
