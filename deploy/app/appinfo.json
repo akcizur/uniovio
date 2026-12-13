@@ -1,10 +1,10 @@
 {
-  "id": "space.nuvio.native.legacy",
+  "id": "space.onio.native",
   "version": "2.0.8",
-  "vendor": "iqui27",
+  "vendor": "akcizur",
   "type": "native",
   "main": "nuvio-proto",
-  "title": "Nuvio Legacy",
+  "title": "ONIO",
   "icon": "icon-20.png",
   "largeIcon": "icon-large-20.png",
   "splashBackground": "splash.png",
