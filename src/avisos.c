@@ -50,19 +50,15 @@
 #define NV_REC_URL ""
 #endif
 
-// O canal do dono: um arquivo no proprio repositorio. Sem servidor novo e sem
-// segredo: qualquer um pode ler, e e essa a intencao de um aviso.
-// -DAV_CANAL_HOST=192.168.1.181:8793 na compilacao aponta para outro canal
-// (http://<host>/avisos.json): e como se olha um aviso antes de publica-lo para
-// todo mundo — previa no Mac ou na TV do dono. Host e nao URL porque a URL
-// inteira nao atravessa o docker do tools/arm.sh (as aspas nao chegam) e um
-// "//" num -D vira comentario para o pre-processador.
+// Canal remoto de avisos ONIO. A origem padrao do fork nao e um canal oficial
+// do ONIO e permanece desativada. Um maintainer pode configurar AV_CANAL_HOST
+// numa build propria, sem alterar a URL em varios lugares.
 #define NV_STR2(x) #x
 #define NV_STR(x) NV_STR2(x)
 #ifdef AV_CANAL_HOST
 #define AV_CANAL_URL "http://" NV_STR(AV_CANAL_HOST) "/avisos.json"
 #else
-#define AV_CANAL_URL "https://raw.githubusercontent.com/iqui27/nuvio-native-legacy/master/avisos.json"
+#define AV_CANAL_URL ""
 #endif
 #define AV_CANAL_INTERVALO_MS (30u * 60u * 1000u)
 #define AV_MAX        40
@@ -846,7 +842,7 @@ void avisos_iniciar(void) {
     { char id[72], tit[160], txt[420];
       snprintf(id, sizeof id, "crash:%s", crashQuando);
       snprintf(tit, sizeof tit, "%s", i18n("O app fechou sozinho"));
-      snprintf(txt, sizeof txt, i18n("Em %s o Nuvio parou sem avisar. Se quiser, envie o registro daquela sessão para ajudar a encontrar a causa."), crashQuando);
+      snprintf(txt, sizeof txt, i18n("Em %s o ONIO parou sem avisar. Se quiser, envie o registro daquela sessão para ajudar a encontrar a causa."), crashQuando);
       // SEM CARTAO E SEM TOAST NO ARRANQUE (dono, 23/09/2026: "tira a
       // mensagem de enviar o log quando entra no app, ja temos os logs"). A
       // queda fica so na lista de Avisos, em silencio; quem ligou o envio
@@ -876,7 +872,7 @@ void avisos_iniciar(void) {
       novos += demoAviso("demo:canal", AV_CANAL, "Guia de TV demorando",
                    "Na 1.3.1 o guia espera a rede a cada abertura. A 1.3.2 corrige. — Henrique", NULL);
       novos += demoAviso("demo:crash", AV_CRASH, i18n("O app fechou sozinho"),
-                   "Em 2026-09-19 18:57 o Nuvio parou sem avisar. Se quiser, envie o registro daquela sessão para ajudar a encontrar a causa.", NULL);
+                   "Em 2026-09-19 18:57 o ONIO parou sem avisar. Se quiser, envie o registro daquela sessão para ajudar a encontrar a causa.", NULL);
       pthread_mutex_unlock(&trava);
       toast(novos);
       cartaoPendente = 1; snprintf(cartaoId, sizeof cartaoId, "demo:crash");
@@ -1116,7 +1112,7 @@ void avisos_atualizar(float dt, Uint32 agora) {
 #ifdef NV_LEVE
   canalProximo = agora + AV_CANAL_INTERVALO_MS;   // build de diagnostico: sem canal
 #endif
-  if (agora >= canalProximo && !canalVivo) {
+  if (AV_CANAL_URL[0] && agora >= canalProximo && !canalVivo) {
     canalVivo = 1;
     canalProximo = agora + AV_CANAL_INTERVALO_MS;
     if (pthread_create(&fioCanal, NULL, fioCanalFn, NULL) == 0) pthread_detach(fioCanal);
