@@ -19,7 +19,10 @@
 #define NV_NOVIDADES20_H
 #include <SDL2/SDL.h>
 
-#define N20_VERSAO "2.0"
+#ifndef NV_VERSAO
+#define NV_VERSAO "0.1.0"
+#endif
+#define N20_VERSAO NV_VERSAO
 #define N20_ARQ "novidades-20-guia.txt"
 
 void novidades20_dir(const char *dirArte);
