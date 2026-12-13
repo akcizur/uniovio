@@ -1233,7 +1233,7 @@ int main(int argc, char **argv) {
 #endif
   const char *windowTitle = "ONIO";
 #ifdef NV_LINUX_DESKTOP
-  windowTitle = "Nuvio - Linux UI preview";
+  windowTitle = "ONIO - Linux UI preview";
 #endif
 #ifdef NV_ANDROID
   int hdrPedido = ajustes_hdr_interface();
