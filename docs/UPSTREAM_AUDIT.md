@@ -91,3 +91,33 @@ The planned Czech playlist and XMLTV URLs should be evaluated as configuration i
 5. Build only `NuvioTpk40` for the first Samsung validation cycle (rename the package output/host identity to ONIO).
 6. Run static tests/build gates, sign with the user's own Samsung certificate, then validate on the actual TV.
 7. Validate the existing Czech M3U and XMLTV sources against the native IPTV pipeline.
+
+
+## ONIO identity pass — 2026-12-13
+
+The first rebrand implementation is tracked on branch `onio/rebrand`.
+It establishes separate identifiers and update/data namespaces:
+
+- C runtime ID: `space.onio.native`.
+- Tizen native package/application: `ONIOTV0001` / `ONIOTV0001.ONIO`.
+- Tizen display label: `ONIO`.
+- Native user-data directory: `.onio`; explicit override: `ONIO_DATA_DIR`.
+- Release API/page: `akcizur/uniovio`.
+- Initial version baseline: `0.1.0`.
+- TPK40 package output prefix: `ONIO-`.
+
+The appinfo and Tizen widget versions were aligned at `0.1.0`. The test fixtures for
+native data persistence and runtime identity were updated to match the new namespace.
+A release preparation helper copies the TPK40 package and native library into
+`build/onio-release/`; it gives the library the `-tpk40-arm.so` suffix required
+by the updater's exact asset matcher.
+
+This pass is **not a complete visual rebrand**. The inherited artwork, banners,
+some internal target names and potentially other user-visible Nuvio strings still
+need a systematic review. The internal `NuvioTpk40` directory and assembly name
+are intentionally retained as implementation/build identifiers; the installed
+Tizen package ID and label are ONIO.
+
+No build or automated test suite has been executed in this environment. No TPK
+has been signed or tested on a physical Samsung TV. These remain explicit gates
+before calling ONIO installable or release-ready.
