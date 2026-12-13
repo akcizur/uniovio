@@ -123,7 +123,7 @@ static const Cap CAP[N20_NCAP] = {
       { "Painel Social abre com o CH+", 0, 0, 0 }, { "Enquetes", "Depende do servidor", TG_CINZA, 0 } },
     { "Painel Social", "Amigos no pôster · enquete", NULL },
     "Pessoa única, amigos nos pôsteres, enquetes." },
-  { 3, "aj_user-round", "Perfis 2.0", 1, 0, "00.jpg",
+  { 3, "aj_user-round", "Perfis", 1, 0, "00.jpg",
     { { "Fundo novo: <b>Filmes</b>, uma parede com os cartazes do que cada perfil assistiu.", 0, 0, 0 },
       { "Mostra o <b>Continuar assistindo</b> de quem está em foco. Perfil com PIN não mostra.", 0, 0, 0 },
       { "Plugins, enquetes e servidor pessoal acompanham o perfil que você escolheu.", 0, 0, 0 } },
@@ -996,7 +996,7 @@ static void cenaAjustes(int s) {
       if (i == 5) sRowFoco((GfxRect){ x, y, w, 64 }, 22);
       icone(CI[i], (GfxRect){ x + 20, y + 19, 26, 26 }, 1);
       sTxt(TXT_ILHA_ITEM, CN[i], x + 62, y + 20, 1);
-      if (i == 5) { char t[96]; TxtLinha l; snprintf(t, sizeof t, "%s · %s", i18n("Guia de uso"), i18n("Novidades 2.0"));
+      if (i == 5) { char t[96]; TxtLinha l; snprintf(t, sizeof t, "%s · %s", i18n("Guia de uso"), i18n("Novidades do ONIO"));
         l = txt(TXT_ILHA_APOIO, t); txt_desenhar_alpha(l, x + w - 20 - l.w, y + 24, 0.55f); }
       y += 68;
     }
@@ -1117,7 +1117,7 @@ static void fechar(const char *aviso, int oQue) {
   dicascontrole_depois_novidades();
   if (aviso) ilha_avisar("novidades20", ILHA_OK, "aj_book-open", i18n(aviso), 4500, 0);
 }
-#define AV_GUARDADO "Guardado em Ajustes › Sobre e ajuda › Novidades 2.0"
+#define AV_GUARDADO "Guardado em Ajustes › Sobre e ajuda › Novidades do ONIO"
 
 // ------------------------------------------------------------------ teclas
 static int nBotoesFim(void) { return novo ? 3 : 2; }
@@ -1408,12 +1408,12 @@ static void telaHero(float a, float dy) {
   // O simbolo, com a luz violeta do mockup por tras.
   gfx_rect((GfxRect){ 960 - 260, 70 + dy, 520, 420 }, 0, GFX_SOMBRA, 1, 0, 0, 0.5f, 0.47f, 0.31f, 1.0f, 0.32f * a);
   marca(logoapp_caminho(logoapp_atual(), LOGO_F_SIMBOLO), 960, 92 + dy, 320, 330, 1, a);
-  { TxtLinha n = txt(TXT_W20_HERO, "Nuvio "), v = txt_linha(TXT_W20_HERO, N20_VERSAO, 138, 122, 255, 255);
+  { TxtLinha n = txt(TXT_W20_HERO,  "ONIO "), v = txt_linha(TXT_W20_HERO, N20_VERSAO, 138, 122, 255, 255);
     float x = 960 - (n.w + v.w) * 0.5f;
     txt_desenhar_alpha(n, x, 446 + dy, a);
     txt_desenhar_alpha(v, x + n.w, 446 + dy, a); }
   y = 610 + dy;
-  centrado(novo ? "Boas-vindas ao Nuvio. Este tour mostra o que a 2.0 trouxe; o resto do app está no Guia de uso. Dá uns quatro minutos."
+  centrado(novo ? "Boas-vindas ao ONIO. Este tour apresenta os recursos integrados; o restante do app está no Guia de uso. Leva cerca de quatro minutos."
                  : "Visual novo, servidores da sua casa e um monte de coisa que a gente tirou do caminho. Dá uns quatro minutos.",
            TXT_G28R, 960, y, 1100, 42, 0.82f * a, 3);
   { static const char *const R[3] = { "Começar o guia", "Só o que muda pra mim", "Ver depois" };
@@ -1592,7 +1592,7 @@ static void telaResumo(float a, float dy) {
   { char l[300];
     TxtLinha t;
     snprintf(l, sizeof l, "%s%s%s", essencial ? i18n("Só o essencial.") : "", essencial ? " " : "",
-             i18n("Tudo isso já vem na 2.0. O que for experimental fica desligado até você ligar."));
+             i18n("Esses recursos fazem parte do ONIO. O que for experimental fica desligado até você ligar."));
     t = txtC(TXT_V2_26, l, 1728);
     txt_desenhar_alpha(t, x, y, 0.6f * a);
     y += t.h + 34; }
@@ -1665,7 +1665,7 @@ static void telaFim(float a, float dy) {
   caps(TXT_AJ_KBD, "Sobre e ajuda", 3.0f, x + 8, y, TX, 0.55f * a);
   y += 28;
   icone("aj_star", (GfxRect){ x + 58, y + 25, 28, 28 }, 0.85f * a);
-  txtMeio(txt(TXT_V2_24, "Novidades 2.0"), x + 104, y, 78, 0.85f * a);
+  txtMeio(txt(TXT_V2_24, "Novidades do ONIO"), x + 104, y, 78, 0.85f * a);
   { TxtLinha t = txt(TXT_G18R, "este guia"); txtMeio(t, x + p.w - 68 - 24 - t.w, y, 78, 0.6f * a); }
   y += 82;
   { GfxRect r = { x + 34, y, p.w - 68 - 34, 78 };
@@ -1694,7 +1694,7 @@ static void telaFim(float a, float dy) {
     }
     y += 50 + 28; }
   { static const char *const L[2] = { "O Guia de uso explica o que cada coisa faz, com busca. Dá pra abrir direto no recurso.",
-                                      "Quer rever este tour? Está em <b>Sobre e ajuda › Novidades 2.0</b>." };
+                                      "Quer rever este tour? Está em <b>Sobre e ajuda › Novidades do ONIO</b>." };
     float ar, ag, ab;
     acento(&ar, &ag, &ab);
     for (i = 0; i < 2; i++) {
@@ -1723,7 +1723,7 @@ static void dialogo(void) {
   int i;
   if (s <= 0.003f) return;
   // A altura: titulo + texto (ate 3 linhas) + botoes.
-  { float h = rico(i18n("Você pode terminar depois. O guia fica guardado em <b>Ajustes › Sobre e ajuda › Novidades 2.0</b> e não abre sozinho de novo."),
+  { float h = rico(i18n("Você pode terminar depois. O guia fica guardado em <b>Ajustes › Sobre e ajuda › Novidades do ONIO</b> e não abre sozinho de novo."),
                    TXT_V2_24, TXT_W20_24B, 0, 0, 880 - 96, 33, -1, -1, NULL, 0);
     alvo.h = 44 + 52 + 14 + h + 32 + 68 + 44;
     alvo.y = 540 - alvo.h * 0.5f; }
@@ -1741,7 +1741,7 @@ static void dialogo(void) {
     y = r.y + 44;
     sTxt(TXT_V2_INSP, "Sair do guia?", x, y, a);
     y += 52 + 14;
-    y += rico(i18n("Você pode terminar depois. O guia fica guardado em <b>Ajustes › Sobre e ajuda › Novidades 2.0</b> e não abre sozinho de novo."),
+    y += rico(i18n("Você pode terminar depois. O guia fica guardado em <b>Ajustes › Sobre e ajuda › Novidades do ONIO</b> e não abre sozinho de novo."),
               TXT_V2_24, TXT_W20_24B, x, y, r.w - 96, 33, 0.6f * a, 0.95f * a, NULL, 0) + 32;
     { static const char *const R[3] = { "Continuar", "Ver depois", "Sair mesmo assim" };
       float bx = x;
@@ -1804,11 +1804,11 @@ static float n20TelefoneConteudo(float x, float y, float w, float a) {
   float inicio = y; int t = tipo();
   if (saindo) {
     y += telefonecartao_titulo("Sair do guia?", x, y, w, a);
-    y += n20TelefoneRico("Você pode terminar depois. O guia fica guardado em <b>Ajustes › Sobre e ajuda › Novidades 2.0</b> e não abre sozinho de novo.", x, y, w, .7f * a);
+    y += n20TelefoneRico("Você pode terminar depois. O guia fica guardado em <b>Ajustes › Sobre e ajuda › Novidades do ONIO</b> e não abre sozinho de novo.", x, y, w, .7f * a);
     return y - inicio + 24;
   }
   if (t == N20_HERO) {
-    y += telefonecartao_titulo("Nuvio 2.0", x, y, w, a);
+    y += telefonecartao_titulo("ONIO", x, y, w, a);
     y += telefonecartao_texto(TXT_G28R,
        novo ? "Boas-vindas ao Nuvio. Este tour mostra o que a 2.0 trouxe; o resto do app está no Guia de uso. Dá uns quatro minutos."
             : "Visual novo, servidores da sua casa e um monte de coisa que a gente tirou do caminho. Dá uns quatro minutos.",
@@ -1871,7 +1871,7 @@ static float n20TelefoneConteudo(float x, float y, float w, float a) {
     snprintf(trilha, sizeof trilha, "%s › %s › %s", i18n("Ajustes"), i18n("Sobre e ajuda"), i18n("Guia de uso"));
     y += telefonecartao_texto(TXT_V2_24, trilha, x, y, w, 33, .85f * a) + 24;
     y += n20TelefoneRico("O Guia de uso explica o que cada coisa faz, com busca. Dá pra abrir direto no recurso.", x, y, w, .9f * a) + 24;
-    y += n20TelefoneRico("Quer rever este tour? Está em <b>Sobre e ajuda › Novidades 2.0</b>.", x, y, w, .9f * a) + 24;
+    y += n20TelefoneRico("Quer rever este tour? Está em <b>Sobre e ajuda › Novidades do ONIO</b>.", x, y, w, .9f * a) + 24;
     y += n20TelefoneControle("anterior", x, y, w, 0, ptAcao, 0, 0, a);
   }
   y += 24 + n20TelefoneCapitulos(x, y + 24, w, a);
