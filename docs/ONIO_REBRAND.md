@@ -88,6 +88,9 @@ must copy/rename that file to an ONIO release asset, for example
 
 ## Remaining work
 
+- [x] Disable inherited upstream Patreon/Ko-fi/Discord destinations until ONIO has its own official channels.
+- [x] Update the first pass of user-facing ONIO labels, updater copy and Tizen host errors; a full application-wide string/accessibility audit remains open.
+
 - [ ] Replace inherited Nuvio logos, banners, splash screens and icons with ONIO artwork.
 - [ ] Audit visible app strings and accessibility labels for Nuvio product naming.
 - [ ] Confirm every build target uses the intended runtime identity.
