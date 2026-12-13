@@ -964,7 +964,7 @@ static void crashPhoneAcao(int i, int b) {
 static float crashPhoneCorpo(float x, float y, float w, float a) {
   float ini = y; char txt[300];
   y += telefonecartao_titulo("O app fechou sozinho", x, y, w, a);
-  snprintf(txt, sizeof txt, i18n("Em %s o Nuvio parou sem avisar. O registro daquela sessão (os últimos 200 KB do log, sem senhas nem chaves) ajuda a achar a causa. Quer enviar?"), crashQuando);
+  snprintf(txt, sizeof txt, i18n("Em %s o ONIO parou sem avisar. O registro daquela sessão (os últimos 200 KB do log, sem senhas nem chaves) ajuda a achar a causa. Quer enviar?"), crashQuando);
   y += txt_bloco_corta(TXT_BODY, txt, 200, 203, 210, x, y, w, 34, a, 0) + 24;
   if (envioEstado > 0) y += telefonecartao_texto(TXT_BODY, envioEstado == 1 ? "Enviando…"
                                      : envioEstado == 2 ? "Registro enviado. Obrigado." : "Não foi possível enviar agora.", x, y, w, 34, a);
