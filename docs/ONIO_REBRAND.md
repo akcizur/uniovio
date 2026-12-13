@@ -49,6 +49,9 @@ settings or cache.
 - `tizen-tpk/NuvioTpk40/Program40.cs`: ONIO error/notice labels and support URL.
 - `tools/tpk.sh`: ONIO TPK artifact filename prefix.
 - `tests/dts_debug_identity.c`: updated identity assertions.
+- `tests/dados-persistencia.c` and `.sh`: updated ONIO data-path fixtures.
+- `src/main.c`: desktop/native window title.
+- `src/ajustes.c`: user-facing labels for ONIO identity, update checks and help.
 - `README.md` and `tizen-tpk/README.md`: ONIO project/build documentation.
 
 ## Build
