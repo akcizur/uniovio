@@ -7854,7 +7854,7 @@ static const char *ajudaOpcaoBase(int op) {
     case AJ_MIC_BUSCA: return "Mostra nas buscas um microfone ao lado de Digitar pelo celular: ele abre o teclado da Samsung para você falar pelo microfone do controle. Automático esconde o botão se a TV disser que não tem microfone; Ligado mostra sempre; Desligado esconde.";
     case AJ_HERO: return "O bloco grande no topo da Home, com a arte e o nome de um título em destaque.";
     case AJ_HERO_CATALOGOS: return "De onde vêm os títulos do destaque: os primeiros do catálogo, um sorteio, ou uma fileira da Home. OK troca.";
-    case AJ_PS_FUNDO: return "Fundo da tela de escolha de perfil. Filmes: os cartazes do que cada perfil assistiu, numa parede inclinada. Luz: preto com uma luz na cor do perfil. Projetor: sala de cinema antes da sessão. Arte do perfil: o fundo escolhido ao editar o perfil no app Nuvio; sem ele, o avatar desfocado. Ou as listras do login.";
+    case AJ_PS_FUNDO: return "Fundo da tela de escolha de perfil. Filmes: os cartazes do que cada perfil assistiu, numa parede inclinada. Luz: preto com uma luz na cor do perfil. Projetor: sala de cinema antes da sessão. Arte do perfil: o fundo escolhido ao editar o perfil no app ONIO; sem ele, o avatar desfocado. Ou as listras do login.";
     case AJ_DESCOBRIR: return "Onde fica a tela Descobrir: junto da Busca, como item próprio na barra lateral, ou em lugar nenhum.";
     case AJ_BIB_HOME: return "Mostra na Tela inicial uma fileira com os títulos salvos na Biblioteca, logo abaixo de Continuar assistindo.";
     case AJ_SELO_VISTO: return "Marca no pôster dos títulos que você já assistiu: um ícone de check ou a palavra Assistido.";
@@ -8261,7 +8261,7 @@ static const char *efeitoOpcao(int op) {
     case AJ_FONTE_REGEX:
       return "Preferir sobe para o topo as fontes que casam com o padrão; Exigir esconde as outras.";
     case AJ_FONTE_MANUAL:
-      return "Ligado, a lista de fontes abre a cada play. Desligado, o Nuvio escolhe sozinho com as regras logo abaixo.";
+      return "Ligado, a lista de fontes abre a cada play. Desligado, o ONIO escolhe sozinho com as regras logo abaixo.";
     case AJ_CW_THUMB:
       return "Desfocar o próximo episódio só funciona com esta opção ligada.";
     case AJ_NT_TOMATES: case AJ_NT_AUDIENCIA: case AJ_NT_META: case AJ_NT_METAUSER:
@@ -8271,7 +8271,7 @@ static const char *efeitoOpcao(int op) {
       return "O som do trailer no destaque é uma opção à parte, em Som e imagem.";
 #ifndef __EMSCRIPTEN__
     case AJ_MIC_BUSCA:
-      return "Para digitar, continua o teclado do Nuvio: o da Samsung só abre por este botão.";
+      return "Para digitar, continua o teclado do ONIO: o da Samsung só abre por este botão.";
 #endif
     default: return NULL;
   }
