@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns="http://tizen.org/ns/packages" api-version="4" package="ONIOTV0001" version="1.5.1">
+<manifest xmlns="http://tizen.org/ns/packages" api-version="4" package="ONIOTV0001" version="0.1.0">
   <profile name="tv" />
   <ui-application appid="ONIOTV0001.ONIO" exec="NuvioTpk40.dll" type="dotnet"
                   multiple="false" taskmanage="true" nodisplay="false" launch_mode="single">
