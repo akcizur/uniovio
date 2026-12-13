@@ -1,7 +1,7 @@
 #include <stdlib.h>
 #include <string.h>
 static char *fixture_getenv(const char *name) {
-  return !strcmp(name, "HOME") || !strcmp(name, "NUVIO_DADOS") ? "/dev/null" : NULL;
+  return !strcmp(name, "HOME") || !strcmp(name, "ONIO_DATA_DIR") ? "/dev/null" : NULL;
 }
 #define getenv fixture_getenv
 #include "../src/dados.c"
