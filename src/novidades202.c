@@ -147,7 +147,7 @@ static void irPagina(int p) {
 static void ok(void) {
   if (!pagina) {
     if (foco == P0_DEPOIS) fechar(N202_PEDIU_NADA);
-    else irPagina(1);
+    else if (apoio_n() > 0) irPagina(1); else fechar(N202_PEDIU_NADA);
   } else {
     if (foco == P1_VOLTAR) irPagina(0);
     else fechar(N202_PEDIU_NADA);
@@ -447,7 +447,7 @@ static void paginaNovidades(float y0, float a, float dx) {
   // O rodape (tracos e botoes) e reservado: a lista nunca desenha abaixo
   // de `limite`.
   limite = y0 + N_H - N_PAD - BOTAO_H_PRIMARIO - FOLGA_MIN;
-  snprintf(t, sizeof t, i18n("Novidades da %s"), N202_VERSAO);
+  snprintf(t, sizeof t, "%s", i18n("Novidades do ONIO"));
   { TxtLinha l = txt_linha_corta(TXT_NOV_TITULO, t, 248, 249, 252, 255, TW);
     txt_desenhar_alpha(l, TX + dx, y, a);
     y += 60.0f + 34.0f; }
@@ -481,10 +481,10 @@ static void paginaApoio(float y0, float a, float dx) {
   float y = y0 + N_PAD - 6.0f, x = TX + dx;
   int n = apoio_n(), i;
   if (a <= 0.004f) return;
-  { TxtLinha l = txt_linha_corta(TXT_NOV_TITULO, i18n("Apoie o projeto"), 248, 249, 252, 255, TW);
+  { TxtLinha l = txt_linha_corta(TXT_NOV_TITULO, i18n("Apoie o ONIO"), 248, 249, 252, 255, TW);
     txt_desenhar_alpha(l, x, y, a);
     y += (float)l.h + 22.0f; }
-  y += txt_bloco(TXT_V2_26, i18n("O Nuvio Legacy é gratuito. Se ele te ajuda e você quiser apoiar quem faz o app, aponte a câmera do celular para um dos códigos."),
+  y += txt_bloco(TXT_V2_26, i18n("O ONIO é gratuito. Se quiser apoiar o projeto, aponte a câmera do celular para um dos canais oficiais abaixo."),
                  200, 205, 215, x, y, TW, 36.0f, 0.9f * a, 4);
   y += 44.0f;
   { float lado = 300.0f, gap = 44.0f;
