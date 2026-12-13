@@ -121,3 +121,28 @@ Tizen package ID and label are ONIO.
 No build or automated test suite has been executed in this environment. No TPK
 has been signed or tested on a physical Samsung TV. These remain explicit gates
 before calling ONIO installable or release-ready.
+
+
+## ONIO brand and external-channel pass — 2026-12-13
+
+The first visible-copy pass now uses ONIO for the updater's application title,
+restart/install messages, the Linux preview window and Tizen host launch errors.
+The embedded source-style and badge-pack labels now identify the ONIO defaults.
+
+The inherited upstream Patreon, Ko-fi and Discord destinations are deliberately
+empty in `src/apoio.h`. The app's support panel explains that the original
+Nuvio channels are not ONIO channels; the legacy What's New support page is
+skipped when no official ONIO destination is configured. This avoids routing
+users to upstream fundraising/community channels from an independently branded
+application. Add ONIO-owned destinations only after the project owner confirms
+those URLs.
+
+Compatibility references to the Nuvio account, web account, catalog and plugin
+repositories remain where they identify the upstream service/API that ONIO
+continues to consume. Internal ABI names such as `libnuvio.so`, `nv_tpk_*`,
+`NuvioTpk40`, and the inherited diagnostic environment variables are not
+user-facing brand strings and are intentionally retained in this pass.
+
+This is a targeted copy and link pass, not a complete localization, accessibility
+or binary-artwork audit. No build, test suite, signing or device installation
+was executed as part of this source-only update.
