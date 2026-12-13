@@ -1231,7 +1231,7 @@ int main(int argc, char **argv) {
   if (pedeW > (int)NV_TELA_W || pedeW < (int)NV_TELA_W)
     android_pedir_superficie(pedeW, pedeH);
 #endif
-  const char *windowTitle = "Nuvio";
+  const char *windowTitle = "ONIO";
 #ifdef NV_LINUX_DESKTOP
   windowTitle = "Nuvio - Linux UI preview";
 #endif
