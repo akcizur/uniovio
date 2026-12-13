@@ -572,7 +572,7 @@ static void paginaNovidades(float y0, float a, float dx) {
   // O rodape (tracos e botoes) e reservado: a lista nunca desenha abaixo
   // de `limite`.
   limite = y0 + N_H - N_PAD - BOTAO_H_PRIMARIO - FOLGA_MIN;
-  snprintf(t, sizeof t, i18n("Novidades da %s"), N201_VERSAO);
+  snprintf(t, sizeof t, "%s", i18n("Novidades do ONIO"));
   { TxtLinha l = txt_linha_corta(TXT_NOV_TITULO, t, 248, 249, 252, 255, TW);
     txt_desenhar_alpha(l, TX + dx, y, a);
     y += 60.0f + 34.0f; }
