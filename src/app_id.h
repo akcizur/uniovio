@@ -10,7 +10,7 @@
 #define NV_APP_ID_DEFAULT 1
 #endif
 #ifdef NV_APP_ID_DEFAULT
-#define NV_LS_MEDIA_CLIENT "com.webos.media.client.nuvio"
+#define NV_LS_MEDIA_CLIENT "com.webos.media.client.onio"
 #else
 #define NV_LS_MEDIA_CLIENT "com.webos.media.client." NV_APP_ID
 #endif
