@@ -563,7 +563,7 @@ static void *fioPedir(void *u) {
   jsw_obj_ini(&w);
   jsw_cs(&w, "p_device_nonce", nonce);
   jsw_cs(&w, "p_redirect_base_url", nuvem_base_login());
-  jsw_cs(&w, "p_device_name", "LG webOS (Nuvio nativo)");
+  jsw_cs(&w, "p_device_name", "LG webOS (ONIO nativo));
   jsw_obj_fim(&w);
   resp = loginRpc("start_tv_login_session", jsw_texto_final(&w), tok, &st);
 
