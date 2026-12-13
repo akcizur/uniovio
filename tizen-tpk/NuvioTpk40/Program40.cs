@@ -196,7 +196,7 @@ namespace NuvioTpk
             {
                 // Janela do video, atras da janela GL (JuvoPlayer.OpenGL faz igual).
                 Etapa("begin video-window");
-                janelaVideo = new Window("NuvioVideo") { Geometry = new Rect(0, 0, W, H) };
+                janelaVideo = new Window("ONIOVideo") { Geometry = new Rect(0, 0, W, H) };
                 janelaVideo.Show();
                 janelaVideo.Lower();
                 video = new Video(() => new Tizen.Multimedia.Display(janelaVideo), a => EcoreMainloop.PostAndWakeUp(a), dados, W, H);
@@ -225,7 +225,7 @@ namespace NuvioTpk
                 if (NvLib.Iniciar(Path.Combine(dir.Resource, "art"), dados, W, H) != 0)
                 {
                     Etapa("fail nv_tpk_iniciar");
-                    Erro("O Nuvio nao conseguiu iniciar.", Marshal.PtrToStringAnsi(NvLib.Erro()) ?? "nv_tpk_iniciar falhou");
+                    Erro("O ONIO não conseguiu iniciar.", Marshal.PtrToStringAnsi(NvLib.Erro()) ?? "nv_tpk_iniciar falhou");
                     return;
                 }
                 try { Apps.Registrar(a => EcoreMainloop.PostAndWakeUp(a)); } catch (Exception e) { Etapa("note apps-init " + e.GetType().Name); }
@@ -248,7 +248,7 @@ namespace NuvioTpk
                 string motivo = Marshal.PtrToStringAnsi(NvLib.Erro());
                 Etapa("note app ended: " + (string.IsNullOrEmpty(motivo) ? "main returned" : motivo));
                 if (string.IsNullOrEmpty(motivo)) Exit();
-                else Erro("O Nuvio abriu, mas nao conseguiu desenhar na tela.", motivo,
+                else Erro("O ONIO abriu, mas não conseguiu desenhar na tela.", motivo,
                           "log: " + Path.Combine(dados, "nuvio.log"));
                 return false;
             });
