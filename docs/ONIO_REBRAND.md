@@ -88,6 +88,9 @@ must copy/rename that file to an ONIO release asset, for example
 
 ## Remaining work
 
+- [x] Replace upstream legal/client-facing copy in the legal notice, crash alerts and onboarding guide.
+- [x] Disable the inherited upstream `avisos.json` owner-notice feed until an ONIO-managed feed exists; retain the local developer override.
+
 - [x] Disable inherited upstream Patreon/Ko-fi/Discord destinations until ONIO has its own official channels.
 - [x] Update the first pass of user-facing ONIO labels, updater copy and Tizen host errors; a full application-wide string/accessibility audit remains open.
 
