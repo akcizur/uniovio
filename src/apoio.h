@@ -1,20 +1,14 @@
-// APOIAR O PROJETO: os enderecos de doacao e o QR de cada um.
-//
-// Pedido do dono (06/10): "colocar o qr code do patreon e do ko-fi no final
-// [do what's new] e na settings tb". Aparecem em dois lugares, os dois
-// discretos e opcionais: a ultima pagina do cartao de novidades da 2.0.1
-// (novidades201.c) e Ajustes › Sobre e ajuda › Apoiar o projeto.
-//
-// UM LUGAR SO PARA OS ENDERECOS: trocar aqui troca nos dois. Endereco vazio
-// = aquele QR some (e o outro fica sozinho, centrado).
+// APOIO: os canais de Patreon/Ko-fi/Discord do upstream nao pertencem ao ONIO.
+// Permanecem desativados ate existir um destino oficial administrado pelo ONIO.
+// URLs vazias fazem os QRs e os links correspondentes desaparecerem do app.
 #ifndef NV_APOIO_H
 #define NV_APOIO_H
 #include "gfx.h"
 #include "text.h"
 
-#define NV_URL_PATREON "https://www.patreon.com/cw/CraaazyDevs"
-#define NV_URL_KOFI    "https://ko-fi.com/iqui27"
-#define NV_URL_DISCORD "https://discord.gg/9NWr6SHyzJ"
+#define NV_URL_PATREON ""
+#define NV_URL_KOFI    ""
+#define NV_URL_DISCORD ""
 
 // Discord compartilha so o desenho; APOIO_N/apoio_qual continuam so doacoes.
 enum { APOIO_PATREON = 0, APOIO_KOFI = 1, APOIO_N, APOIO_DISCORD = APOIO_N };
