@@ -509,7 +509,7 @@ static void cenaVisual(int s) {
   { GfxRect a = { 1280 - 34 - 420, 100, 420, 176 };
     sIlha(a, 34);
     sCaps("Atualização", a.x + 26, a.y + 22, 1);
-    sTxt(TXT_G26B, "Nuvio 2.0 pronta", a.x + 26, a.y + 44, 1);
+    sTxt(TXT_G26B, "ONIO pronto", a.x + 26, a.y + 44, 1);
     sTxt(TXT_G18R, "Cresce da ilha do relógio", a.x + 26, a.y + 82, 0.55f);
     sChip("Instalar agora", a.x + 26, a.y + 116, 42, 1, TXT_G18M); }
   { GfxRect p = { 1280 - 34 - 420, 300, 420, 376 };
