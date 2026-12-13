@@ -38,6 +38,11 @@ Do not migrate or read the old Nuvio data directory automatically. ONIO must
 not silently share or modify the original Nuvio installation's account state,
 settings or cache.
 
+References to a **Nuvio account/service** remain where they describe the upstream
+account backend and compatibility contract, rather than the installed app's
+brand. Login copy should therefore continue to make clear that the existing
+Nuvio account is being used by the ONIO client.
+
 ## Updated source files
 
 - `src/app_id.h`: production runtime ID and webOS media client ID.
