@@ -146,3 +146,25 @@ user-facing brand strings and are intentionally retained in this pass.
 This is a targeted copy and link pass, not a complete localization, accessibility
 or binary-artwork audit. No build, test suite, signing or device installation
 was executed as part of this source-only update.
+
+
+## Legal notice, onboarding and notice-feed pass — 2026-12-13
+
+The legal screen now describes ONIO as an independent media-player fork and
+states that it is not affiliated with NuvioMedia, the upstream maintainers,
+Stremio, streaming/debrid services or TV manufacturers. The crash notifications
+and native webOS device descriptor use ONIO as the client name; references to
+the Nuvio account/authentication backend remain explicit because that service
+is still consumed by this fork.
+
+The inherited upstream owner-announcement feed at
+`iqui27/nuvio-native-legacy/master/avisos.json` is disabled by default. The
+optional compile-time `AV_CANAL_HOST` override remains available for an
+ONIO-maintained or developer-preview feed. This avoids displaying announcements
+from the upstream maintainer as if they were issued by ONIO.
+
+The legacy onboarding guide and update-tour pages now identify ONIO, use the
+build's `NV_VERSAO` value for the displayed app version, and are titled
+“Novidades do ONIO”. Their old support page is skipped unless an ONIO-owned
+support destination is configured. This remains a source-only branding pass;
+no app build, test suite, signing or hardware test has run.
