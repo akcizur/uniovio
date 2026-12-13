@@ -129,12 +129,12 @@ static void at_sha256_hex(const unsigned char *buf, size_t n, char *hex65) {
 }
 #endif
 
-#define AT_URL   "https://api.github.com/repos/iqui27/nuvio-native-legacy/releases/latest"
+#define AT_URL   "https://api.github.com/repos/akcizur/uniovio/releases/latest"
 #define AT_ARQ   "atualizacao-vista.txt"
-#define AT_PAGINA "https://github.com/iqui27/nuvio-native-legacy/releases"
+#define AT_PAGINA "https://github.com/akcizur/uniovio/releases"
 #define AT_APPID  NV_APP_ID
 #define AT_LUNA_PUB "/usr/bin/luna-send-pub"
-#define AT_LOG_INST "/tmp/nuvio-instalar.log"
+#define AT_LOG_INST "/tmp/onio-instalar.log"
 #define AT_HB_DIR   "/media/developer/apps/usr/palm/applications/org.webosbrew.hbchannel"
 
 // AGENDA DA RECONSULTA (ver atualizacao_agenda_vence).
@@ -843,7 +843,7 @@ static int fioInstalarApk(void *arg) {
   snprintf(hash, sizeof hash, "%s", apkHash);
   apkPerm = 0;
   SDL_UnlockMutex(mtx);
-  snprintf(nome, sizeof nome, "Nuvio-%s.apk", ver);
+  snprintf(nome, sizeof nome, "ONIO-%s.apk", ver);
   snprintf(rel, sizeof rel, "atualizacao/%s", nome);
   if (!dados_caminho(dir, sizeof dir, "atualizacao") || !dados_caminho(arq, sizeof arq, rel)) {
     printf("[atualizacao] sem pasta de dados para o APK\n"); fflush(stdout);
