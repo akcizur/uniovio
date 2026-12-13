@@ -3,7 +3,7 @@
 // palavras (ajcT_apoiar) e os codigos sumiram, entao o OK da linha abre este
 // painel. Mesmos enderecos de sempre (apoio.c). O QR vai num cartao branco de
 // cantos arredondados (apoio_qr), grande o bastante para a camera a 3 m.
-// OK e Voltar fecham e a pessoa continua na linha "Apoiar o projeto".
+// OK e Voltar fecham e a pessoa continua na linha "Apoiar o ONIO".
 static void apoioAbrir(void) { apoioAberto = 1; }
 static void apoioFechar(void) { apoioAberto = 0; focarOpcao(AJ_APOIAR); }
 static void apoioEvento(const SDL_Event *e) {
@@ -42,7 +42,7 @@ static void apoioDesenharTelefone(void) {
   float total = v.cols * v.lado + (v.cols - 1) * v.gap, x0 = m.x + (m.w - total) * .5f;
   ajVeuModal(); ajIlha(m, 36, 1, 1);
   ajIcone("aj_heart", m.x + v.pad, m.y + 36, 22, .8f);
-  { TxtLinha t = ajTxtC(TXT_AJ_SEG, "Apoiar o projeto", m.w - 2 * v.pad - 110);
+  { TxtLinha t = ajTxtC(TXT_AJ_SEG, "Apoiar o ONIO", m.w - 2 * v.pad - 110);
     txt_desenhar(t, m.x + v.pad + 34, m.y + 36); }
   ajNeutro(fechar, 28, .08f, AJ_CHIP_SOL, 1);
   ajIcone("aj_x", fechar.x + 17, fechar.y + 17, 22, 1);
@@ -78,12 +78,13 @@ static void apoioDesenhar(void) {
   AjDica d[1] = { { "Voltar", "Fechar" } };
   float dw = ajDicasLargura(d, 1);
   if (w < 760.0f) w = 760.0f;
-  h = 84.0f + 80.0f + 34.0f + lado + 22.0f + 64.0f + 12.0f + 30.0f + pad;
+  h = n > 0 ? 84.0f + 80.0f + 34.0f + lado + 22.0f + 64.0f + 12.0f + 30.0f + pad
+              : 84.0f + 80.0f + 34.0f + 3.0f * 28.5f + pad;
   m = (GfxRect){ (NV_VTELA_W - w) * 0.5f, (NV_VTELA_H - h) * 0.5f, w, h };
   ajVeuModal();
   ajIlha(m, 36, 1, 1);
   ajIcone("aj_heart", m.x + pad, m.y + 36, 22, 0.8f);
-  ajKicker("Apoiar o projeto", m.x + pad + 34, m.y + 38, 1);
+  ajKicker("Apoiar o ONIO", m.x + pad + 34, m.y + 38, 1);
   ajDicasLinha(d, 1, m.x + m.w - pad - dw, m.y + 40, 1);
   y = m.y + 84;
   y += ajBloco(TXT_AJ_SUB, ajudaOpcao(AJ_APOIAR), m.x + pad, y, m.w - 2 * pad, 28.5f, 0.62f, 3);
