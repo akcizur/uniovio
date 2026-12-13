@@ -374,7 +374,7 @@ static int serve(const char *candidato) {
 void dados_iniciar(const char *dirArte) {
   char lar[512], envLar[512], arteLar[512];
   int isolado = strcmp(NV_APP_ID, NV_APP_ID_PRODUCTION) != 0;
-  const char *env = getenv("NUVIO_DADOS");
+  const char *env = getenv("ONIO_DATA_DIR");
   const char *home = getenv("HOME");
   const char *candidatos[5];
   int n = 0, i;
@@ -414,11 +414,11 @@ void dados_iniciar(const char *dirArte) {
     }
   }
   if (home && *home) {
-    int size = snprintf(lar, sizeof lar, isolado ? "%s/.%s" : "%s/.nuvio", home, NV_APP_ID);
+    int size = snprintf(lar, sizeof lar, isolado ? "%s/.%s" : "%s/.onio", home, NV_APP_ID);
     if (size > 0 && size < (int)sizeof lar) candidatos[n++] = lar;
   }
   // The debug package never probes or reads the production developer folder.
-  candidatos[n++] = isolado ? "/media/developer/temp/" NV_APP_ID : "/media/developer/temp/nuvio";
+  candidatos[n++] = isolado ? "/media/developer/temp/" NV_APP_ID : "/media/developer/temp/onio";
   if (dirArte && *dirArte) {
     if (!isolado) candidatos[n++] = dirArte;
     else {
