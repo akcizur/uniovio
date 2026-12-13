@@ -1810,7 +1810,7 @@ static float n20TelefoneConteudo(float x, float y, float w, float a) {
   if (t == N20_HERO) {
     y += telefonecartao_titulo("ONIO", x, y, w, a);
     y += telefonecartao_texto(TXT_G28R,
-       novo ? "Boas-vindas ao Nuvio. Este tour mostra o que a 2.0 trouxe; o resto do app está no Guia de uso. Dá uns quatro minutos."
+       novo ? "Boas-vindas ao ONIO. Este tour apresenta os recursos integrados; o restante do app está no Guia de uso. Leva cerca de quatro minutos."
             : "Visual novo, servidores da sua casa e um monte de coisa que a gente tirou do caminho. Dá uns quatro minutos.",
        x, y, w, 42, .82f * a) + 24;
     y += telefonecartao_texto(TXT_G18R, "Seu aparelho", x, y, w, 28, .6f * a) + 8;
@@ -1852,7 +1852,7 @@ static float n20TelefoneConteudo(float x, float y, float w, float a) {
     static const int SO[6] = { ALS, ALS, 0, DS, DA, DA };
     y += telefonecartao_titulo("O que muda pra você", x, y, w, a);
     if (essencial) y += telefonecartao_texto(TXT_V2_26, "Só o essencial.", x, y, w, 36, .6f * a) + 8;
-    y += telefonecartao_texto(TXT_V2_26, "Tudo isso já vem na 2.0. O que for experimental fica desligado até você ligar.", x, y, w, 36, .6f * a) + 24;
+    y += telefonecartao_texto(TXT_V2_26, "Esses recursos fazem parte do ONIO. O que for experimental fica desligado até você ligar.", x, y, w, 36, .6f * a) + 24;
     y += telefonecartao_texto(TXT_AJ_SEG, "Você vai notar logo", x, y, w, 30, .7f * a) + 16;
     for (int c = 0; c < N20_NCAP; c++) if (!CAP[c].exp) y += telefonecartao_item("aj_check", CAP[c].nome, CAP[c].sum, x, y, w, a);
     y += telefonecartao_texto(TXT_AJ_SEG, "Vem desligado ou em teste", x, y, w, 30, .7f * a) + 16;
