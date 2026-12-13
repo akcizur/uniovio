@@ -1,0 +1,102 @@
+name: Import Native Legacy upstream into ONIO
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-upstream.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: onio-upstream-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      TARGET_INITIAL_COMMIT: "99a8e30237bec7217cf50c3aacd217dea3dc9c04"
+      EXPECTED_UPSTREAM_COMMIT: "cfff24c5f7a6eab4e437e783c0547eec0dd99eef"
+      BACKUP_BRANCH: "onio/pre-import-main-20261213"
+    steps:
+      - name: Checkout ONIO initialization
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate target and preserve its current state
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git fetch origin main
+          TARGET_SHA="$(git rev-parse refs/remotes/origin/main)"
+          if [ "$TARGET_SHA" != "$GITHUB_SHA" ]; then
+            echo "::error::main moved after this workflow was created; refusing to replace it."
+            exit 1
+          fi
+
+          PARENT_SHA="$(git rev-parse HEAD^)"
+          if [ "$PARENT_SHA" != "$TARGET_INITIAL_COMMIT" ]; then
+            echo "::error::Unexpected parent commit. Target main has changed; refusing to replace it."
+            exit 1
+          fi
+
+          mapfile -t FILES < <(git ls-tree -r --name-only "$TARGET_SHA" | sort)
+          if [ "${#FILES[@]}" -ne 2 ] ||
+             [ "${FILES[0]}" != ".github/workflows/import-upstream.yml" ] ||
+             [ "${FILES[1]}" != "README.md" ]; then
+            echo "::error::Target main contains unexpected files; refusing to replace it."
+            printf '%s\n' "${FILES[@]}"
+            exit 1
+          fi
+
+          if git ls-remote --exit-code --heads origin "refs/heads/$BACKUP_BRANCH" >/dev/null 2>&1; then
+            echo "::error::Backup branch already exists; refusing to overwrite it."
+            exit 1
+          fi
+
+          git push origin "$TARGET_SHA:refs/heads/$BACKUP_BRANCH"
+          echo "TARGET_SHA=$TARGET_SHA" >> "$GITHUB_ENV"
+          echo "Backed up current main to $BACKUP_BRANCH at $TARGET_SHA"
+
+      - name: Fetch and verify upstream history
+        shell: bash
+        run: |
+          set -euo pipefail
+          git remote add upstream https://github.com/iqui27/nuvio-native-legacy.git
+          git fetch --no-tags upstream master
+          UPSTREAM_SHA="$(git rev-parse refs/remotes/upstream/master)"
+          if [ "$UPSTREAM_SHA" != "$EXPECTED_UPSTREAM_COMMIT" ]; then
+            echo "::error::Upstream master changed since the audit. Expected $EXPECTED_UPSTREAM_COMMIT, got $UPSTREAM_SHA. Re-audit before import."
+            exit 1
+          fi
+          echo "UPSTREAM_SHA=$UPSTREAM_SHA" >> "$GITHUB_ENV"
+          echo "Verified upstream master at $UPSTREAM_SHA"
+
+      - name: Import upstream master into ONIO main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git push "--force-with-lease=refs/heads/main:$TARGET_SHA" origin "$UPSTREAM_SHA:refs/heads/main"
+          ACTUAL="$(git ls-remote origin refs/heads/main | cut -f1)"
+          if [ "$ACTUAL" != "$UPSTREAM_SHA" ]; then
+            echo "::error::Post-push verification failed. Expected $UPSTREAM_SHA, found $ACTUAL"
+            exit 1
+          fi
+
+          {
+            echo "## ONIO upstream import completed"
+            echo ""
+            echo "- Imported: `iqui27/nuvio-native-legacy` / `master`"
+            echo "- Commit: `$UPSTREAM_SHA`"
+            echo "- Backup: `$BACKUP_BRANCH`"
+            echo "- Previous main: `$TARGET_SHA`"
+            echo "- Source history: preserved"
+          } >> "$GITHUB_STEP_SUMMARY"
