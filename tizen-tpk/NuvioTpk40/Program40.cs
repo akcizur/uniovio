@@ -184,7 +184,7 @@ namespace NuvioTpk
                     if (CarregaNativo(bundled, out falhaMemfd, out falhaElf)) goto carregado;
                 }
                 Etapa("note launch failed: native library did not load");
-                Erro("A TV nao deixou o Nuvio nativo carregar.",
+                Erro("A TV nedovolila spustit nativni ONIO runtime.",
                      "memfd (syscall 385): " + falhaMemfd,
                      "carregador ELF: " + falhaElf,
                      "montagem: " + Montagem(raiz));
@@ -892,7 +892,7 @@ namespace NuvioTpk
         {
             rodando = false;
             FecharAviso();
-            janelaErro = new Window("NuvioErro") { Geometry = new Rect(0, 0, W, H) };
+            janelaErro = new Window("ONIOError") { Geometry = new Rect(0, 0, W, H) };
             janelaErro.BackButtonPressed += (s, e) => Exit();
             var fundo = new Background(janelaErro) { Color = Color.Black };
             fundo.Show();
@@ -905,7 +905,7 @@ namespace NuvioTpk
             Linha(janelaErro, coluna, titulo, 36);
             foreach (var d in detalhes) Linha(janelaErro, coluna, d, 26);
             Linha(janelaErro, coluna, $"TV {modelo ?? "?"} / Tizen {versao ?? "?"} / {RuntimeInformation.FrameworkDescription}", 26);
-            Linha(janelaErro, coluna, "Mande uma FOTO desta tela na issue #137 do GitHub (iqui27/nuvio-native-legacy). Voltar sai.", 26);
+            Linha(janelaErro, coluna, "Nahlaste tuto chybu na github.com/akcizur/uniovio/issues. Zpet ukonci aplikaci.", 26);
             janelaErro.Show();
         }
 
@@ -917,7 +917,7 @@ namespace NuvioTpk
             try
             {
                 Etapa("note showing notice: " + texto);
-                janelaAviso = new Window("NuvioAviso") { Geometry = new Rect(0, 0, W, 200) };
+                janelaAviso = new Window("ONIONotice") { Geometry = new Rect(0, 0, W, 200) };
                 var fundo = new Background(janelaAviso) { Color = Color.Black };
                 fundo.Show();
                 janelaAviso.AddResizeObject(fundo);
@@ -925,7 +925,7 @@ namespace NuvioTpk
                 coluna.Show();
                 janelaAviso.AddResizeObject(coluna);
                 Linha(janelaAviso, coluna, texto, 34);
-                Linha(janelaAviso, coluna, "Please photograph this and attach it to GitHub issue #180 (iqui27/nuvio-native-legacy). Press any key to hide.", 24);
+                Linha(janelaAviso, coluna, "Nahlaste tuto chybu na github.com/akcizur/uniovio/issues. Stiskem klavesy skryjete toto upozorneni.", 24);
                 janelaAviso.Show();
                 EcoreMainloop.AddTimer(30.0, () => { FecharAviso(); return false; });
             }
