@@ -1,6 +1,6 @@
 {
   "id": "space.onio.native",
-  "version": "2.0.8",
+  "version": "0.1.0",
   "vendor": "akcizur",
   "type": "native",
   "main": "nuvio-proto",
